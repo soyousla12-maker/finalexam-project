@@ -2,6 +2,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { FINAL_QUIZ_QUESTIONS } from '../data/lessons';
 import {
   buildSheetPayload,
+  DEFAULT_WEBHOOK_URL,
+  getConfiguredWebhookUrl,
   isValidWebhookUrl,
   submitToGoogleSheets,
 } from './googleSheets';
@@ -9,6 +11,11 @@ import {
 describe('Google Sheets integration service', () => {
   afterEach(() => {
     vi.restoreAllMocks();
+  });
+
+  it('provides the pre-configured default Google Sheets webhook URL automatically', () => {
+    expect(getConfiguredWebhookUrl()).toBe(DEFAULT_WEBHOOK_URL);
+    expect(isValidWebhookUrl(getConfiguredWebhookUrl())).toBe(true);
   });
 
   it('validates webhook URLs properly', () => {

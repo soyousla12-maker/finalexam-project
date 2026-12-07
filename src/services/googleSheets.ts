@@ -2,6 +2,9 @@ import { FinalQuizItem } from '../data/lessons';
 
 const WEBHOOK_STORAGE_KEY = 'pyfunc-lab-gsheet-url-v1';
 
+export const DEFAULT_WEBHOOK_URL =
+  'https://script.google.com/macros/s/AKfycbzdPRKhRIHBUfCc1SIqqL51eCvWZZmUeoa_oqO0KOzdzpHICHnktvRekKo-Si_9APbCMQ/exec';
+
 export const APPS_SCRIPT_TEMPLATE = `function doGet() {
   return ContentService
     .createTextOutput(JSON.stringify({ ok: true, message: 'PyFunc Lab Google Sheets Webhook Ready' }))
@@ -89,10 +92,12 @@ export interface SheetSubmitResult {
 
 export function getEnvWebhookUrl(): string {
   try {
-    return (import.meta.env?.VITE_GOOGLE_SHEETS_WEBHOOK_URL ?? '').trim();
+    const envUrl = (import.meta.env?.VITE_GOOGLE_SHEETS_WEBHOOK_URL ?? '').trim();
+    if (envUrl) return envUrl;
   } catch {
-    return '';
+    // ignore env errors
   }
+  return DEFAULT_WEBHOOK_URL;
 }
 
 export function getConfiguredWebhookUrl(): string {
