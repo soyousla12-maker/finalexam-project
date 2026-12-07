@@ -3,7 +3,7 @@ import { FinalQuizItem } from '../data/lessons';
 const WEBHOOK_STORAGE_KEY = 'pyfunc-lab-gsheet-url-v1';
 
 export const DEFAULT_WEBHOOK_URL =
-  'https://script.google.com/macros/s/AKfycbw8tYLD7Wg3Vgmb7QDjCme-GoTmLsAVNfkFr12Hs81P6rxBe04BTH74EwprdkBZVn63aw/exec';
+  'https://script.google.com/macros/s/AKfycbzvFR9p8JfgWiGuVIr5k9kWN84vVOHs7RmT-XuZLSFve7Xva7qmOjxjgh8-m1lGfA7jVw/exec';
 
 export const APPS_SCRIPT_TEMPLATE = `function doGet() {
   return ContentService
