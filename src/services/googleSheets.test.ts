@@ -49,8 +49,8 @@ describe('Google Sheets integration service', () => {
     expect(payload.date).toBe('2026-12-07');
     expect(payload.totalQuestions).toBe(5);
     expect(payload.correctCount).toBe(4);
-    expect(payload.totalScore).toBe(5);
-    expect(payload.myScore).toBe(4);
+    expect(payload.totalScore).toBe(100);
+    expect(payload.myScore).toBe(80);
     expect(payload.praiseComment1).toBe('시각화가 좋아요!');
     expect(payload.praiseComment2).toBe('설명이 쉬워요!');
     expect(payload.answers[0]).toEqual({

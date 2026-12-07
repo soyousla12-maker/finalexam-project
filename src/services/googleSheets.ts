@@ -171,6 +171,9 @@ export function buildSheetPayload(
   });
 
   const correctCount = answers.filter((a) => a.isCorrect).length;
+  const totalScore = 100;
+  const myScore =
+    questions.length > 0 ? Math.round((correctCount / questions.length) * totalScore) : 0;
 
   return {
     department: department.trim(),
@@ -180,8 +183,8 @@ export function buildSheetPayload(
     answers,
     correctCount,
     totalQuestions: questions.length,
-    totalScore: questions.length,
-    myScore: correctCount,
+    totalScore,
+    myScore,
     praiseComment1: praiseComment1.trim(),
     praiseComment2: praiseComment2.trim(),
   };
