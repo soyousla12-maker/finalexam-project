@@ -23,9 +23,11 @@ function doPost(e) {
         '문제5 답안',
         '정답여부(1~5)',
         '총점',
-        '본인 점수'
+        '본인 점수',
+        '칭찬 코멘트 1',
+        '칭찬 코멘트 2'
       ]);
-      sheet.getRange(1, 1, 1, 13).setFontWeight('bold');
+      sheet.getRange(1, 1, 1, 15).setFontWeight('bold');
     }
 
     var ans = data.answers || [];
@@ -54,7 +56,9 @@ function doPost(e) {
       choiceText(4),
       oxString,
       Number(totalScore),
-      Number(myScore)
+      Number(myScore),
+      String(data.praiseComment1 || ''),
+      String(data.praiseComment2 || '')
     ]);
 
     return ContentService

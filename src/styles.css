@@ -2094,10 +2094,62 @@ button {
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.fq-field input:focus {
+.fq-field input:focus,
+.fq-comment-textarea:focus {
   border-color: var(--blue-600);
   background: #fff;
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.fq-comments-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.fq-heart-icon {
+  color: var(--rose-600);
+}
+
+.fq-comment-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-app);
+  font-family: inherit;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-main);
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fq-receipt-comments {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fq-receipt-comment-item {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.fq-receipt-comment-item strong {
+  display: block;
+  font-size: 12px;
+  color: var(--rose-600);
+  margin-bottom: 2px;
+}
+
+.fq-receipt-comment-item p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-main);
 }
 
 .fq-form-error {
@@ -2427,6 +2479,7 @@ button {
   .cheat-grid,
   .fq-options-grid,
   .fq-fields-grid,
+  .fq-comments-grid,
   .fq-receipt-meta {
     grid-template-columns: 1fr;
   }

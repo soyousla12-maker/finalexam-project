@@ -38,7 +38,9 @@ describe('Google Sheets integration service', () => {
       ' 컴퓨터공학과 ',
       ' 20261234 ',
       ' 홍길동 ',
-      '2026-12-07'
+      '2026-12-07',
+      ' 시각화가 좋아요! ',
+      ' 설명이 쉬워요! '
     );
 
     expect(payload.department).toBe('컴퓨터공학과');
@@ -49,6 +51,8 @@ describe('Google Sheets integration service', () => {
     expect(payload.correctCount).toBe(4);
     expect(payload.totalScore).toBe(5);
     expect(payload.myScore).toBe(4);
+    expect(payload.praiseComment1).toBe('시각화가 좋아요!');
+    expect(payload.praiseComment2).toBe('설명이 쉬워요!');
     expect(payload.answers[0]).toEqual({
       questionNumber: 1,
       topic: '함수 기초 · return',

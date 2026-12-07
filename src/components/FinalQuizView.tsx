@@ -8,6 +8,7 @@ import {
   ClipboardCheck,
   Copy,
   Hash,
+  Heart,
   Link2,
   Loader2,
   RotateCcw,
@@ -48,6 +49,8 @@ export const FinalQuizView: React.FC<FinalQuizViewProps> = ({ onGoPlayground }) 
   const [studentId, setStudentId] = useState('');
   const [studentName, setStudentName] = useState('');
   const [submitDate, setSubmitDate] = useState(getTodayDateString);
+  const [praiseComment1, setPraiseComment1] = useState('');
+  const [praiseComment2, setPraiseComment2] = useState('');
   const [formError, setFormError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -56,6 +59,8 @@ export const FinalQuizView: React.FC<FinalQuizViewProps> = ({ onGoPlayground }) 
     studentId: string;
     studentName: string;
     submitDate: string;
+    praiseComment1: string;
+    praiseComment2: string;
     selectedSummary: { number: number; choice: number }[];
     sheetResult: SheetSubmitResult;
   } | null>(null);
@@ -118,7 +123,9 @@ export const FinalQuizView: React.FC<FinalQuizViewProps> = ({ onGoPlayground }) 
       department,
       studentId,
       studentName,
-      submitDate
+      submitDate,
+      praiseComment1,
+      praiseComment2
     );
 
     const sheetResult = await submitToGoogleSheets(payload, webhookUrl);
@@ -139,6 +146,8 @@ export const FinalQuizView: React.FC<FinalQuizViewProps> = ({ onGoPlayground }) 
       studentId: studentId.trim(),
       studentName: studentName.trim(),
       submitDate,
+      praiseComment1: praiseComment1.trim(),
+      praiseComment2: praiseComment2.trim(),
       selectedSummary,
       sheetResult,
     });
@@ -151,6 +160,8 @@ export const FinalQuizView: React.FC<FinalQuizViewProps> = ({ onGoPlayground }) 
     setStudentId('');
     setStudentName('');
     setSubmitDate(getTodayDateString());
+    setPraiseComment1('');
+    setPraiseComment2('');
     setFormError(null);
     setSubmittedRecord(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -380,6 +391,36 @@ export const FinalQuizView: React.FC<FinalQuizViewProps> = ({ onGoPlayground }) 
               </label>
             </div>
 
+            <div className="fq-comments-grid">
+              <label className="fq-field">
+                <span className="fq-field-label">
+                  <Heart size={14} className="fq-heart-icon" /> 웹앱 칭찬 코멘트 1
+                </span>
+                <textarea
+                  className="fq-comment-textarea"
+                  rows={2}
+                  value={praiseComment1}
+                  onChange={(e) => setPraiseComment1(e.target.value)}
+                  placeholder="예: 메모리 참조 화살표 시각화가 이해하기 쉬웠어요!"
+                  disabled={isSubmitting}
+                />
+              </label>
+
+              <label className="fq-field">
+                <span className="fq-field-label">
+                  <Heart size={14} className="fq-heart-icon" /> 웹앱 칭찬 코멘트 2
+                </span>
+                <textarea
+                  className="fq-comment-textarea"
+                  rows={2}
+                  value={praiseComment2}
+                  onChange={(e) => setPraiseComment2(e.target.value)}
+                  placeholder="예: 함수의 swap과 리스트·딕셔너리 설명이 한눈에 들어왔어요!"
+                  disabled={isSubmitting}
+                />
+              </label>
+            </div>
+
             {!isSheetConnected && (
               <div className="fq-sheet-warn-inline">
                 <AlertCircle size={15} />
@@ -468,6 +509,24 @@ export const FinalQuizView: React.FC<FinalQuizViewProps> = ({ onGoPlayground }) 
                 ))}
               </div>
             </div>
+
+            {(submittedRecord.praiseComment1 || submittedRecord.praiseComment2) && (
+              <div className="fq-receipt-comments">
+                <span className="fq-receipt-sub">남긴 칭찬 코멘트</span>
+                {submittedRecord.praiseComment1 && (
+                  <div className="fq-receipt-comment-item">
+                    <strong>코멘트 1</strong>
+                    <p>{submittedRecord.praiseComment1}</p>
+                  </div>
+                )}
+                {submittedRecord.praiseComment2 && (
+                  <div className="fq-receipt-comment-item">
+                    <strong>코멘트 2</strong>
+                    <p>{submittedRecord.praiseComment2}</p>
+                  </div>
+                )}
+              </div>
+            )}
 
             <div className="fq-form-actions">
               <button type="button" className="btn btn-outline" onClick={handleReset}>
