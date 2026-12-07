@@ -12,6 +12,7 @@ function doPost(e) {
     if (sheet.getLastRow() === 0) {
       sheet.appendRow([
         '제출시각',
+        '학과',
         '학번',
         '이름',
         '날짜',
@@ -21,9 +22,10 @@ function doPost(e) {
         '문제4 답안',
         '문제5 답안',
         '정답여부(1~5)',
-        '맞힌 개수'
+        '총점',
+        '본인 점수'
       ]);
-      sheet.getRange(1, 1, 1, 11).setFontWeight('bold');
+      sheet.getRange(1, 1, 1, 13).setFontWeight('bold');
     }
 
     var ans = data.answers || [];
@@ -36,9 +38,12 @@ function doPost(e) {
     }).join(' / ');
 
     var timestamp = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm:ss');
+    var totalScore = data.totalScore !== undefined ? data.totalScore : (data.totalQuestions || 5);
+    var myScore = data.myScore !== undefined ? data.myScore : (data.correctCount || 0);
 
     sheet.appendRow([
       timestamp,
+      String(data.department || ''),
       String(data.studentId || ''),
       String(data.studentName || ''),
       String(data.date || ''),
@@ -48,7 +53,8 @@ function doPost(e) {
       choiceText(3),
       choiceText(4),
       oxString,
-      String(data.correctCount || 0) + ' / ' + String(data.totalQuestions || 5)
+      Number(totalScore),
+      Number(myScore)
     ]);
 
     return ContentService

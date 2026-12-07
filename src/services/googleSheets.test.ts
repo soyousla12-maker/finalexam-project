@@ -35,16 +35,20 @@ describe('Google Sheets integration service', () => {
     const payload = buildSheetPayload(
       FINAL_QUIZ_QUESTIONS,
       answers,
+      ' 컴퓨터공학과 ',
       ' 20261234 ',
       ' 홍길동 ',
       '2026-12-07'
     );
 
+    expect(payload.department).toBe('컴퓨터공학과');
     expect(payload.studentId).toBe('20261234');
     expect(payload.studentName).toBe('홍길동');
     expect(payload.date).toBe('2026-12-07');
     expect(payload.totalQuestions).toBe(5);
     expect(payload.correctCount).toBe(4);
+    expect(payload.totalScore).toBe(5);
+    expect(payload.myScore).toBe(4);
     expect(payload.answers[0]).toEqual({
       questionNumber: 1,
       topic: '함수 기초 · return',
@@ -56,7 +60,14 @@ describe('Google Sheets integration service', () => {
   });
 
   it('returns not-configured status when no webhook URL is set', async () => {
-    const payload = buildSheetPayload(FINAL_QUIZ_QUESTIONS, {}, '20261234', '홍길동', '2026-12-07');
+    const payload = buildSheetPayload(
+      FINAL_QUIZ_QUESTIONS,
+      {},
+      '컴퓨터공학과',
+      '20261234',
+      '홍길동',
+      '2026-12-07'
+    );
     const res = await submitToGoogleSheets(payload, '');
     expect(res.status).toBe('not-configured');
   });
@@ -68,7 +79,14 @@ describe('Google Sheets integration service', () => {
     });
     vi.stubGlobal('fetch', fetchMock);
 
-    const payload = buildSheetPayload(FINAL_QUIZ_QUESTIONS, {}, '20261234', '홍길동', '2026-12-07');
+    const payload = buildSheetPayload(
+      FINAL_QUIZ_QUESTIONS,
+      {},
+      '컴퓨터공학과',
+      '20261234',
+      '홍길동',
+      '2026-12-07'
+    );
     const res = await submitToGoogleSheets(
       payload,
       'https://script.google.com/macros/s/test-deploy/exec'
@@ -86,7 +104,14 @@ describe('Google Sheets integration service', () => {
       .mockResolvedValueOnce({ type: 'opaque' });
     vi.stubGlobal('fetch', fetchMock);
 
-    const payload = buildSheetPayload(FINAL_QUIZ_QUESTIONS, {}, '20261234', '홍길동', '2026-12-07');
+    const payload = buildSheetPayload(
+      FINAL_QUIZ_QUESTIONS,
+      {},
+      '컴퓨터공학과',
+      '20261234',
+      '홍길동',
+      '2026-12-07'
+    );
     const res = await submitToGoogleSheets(
       payload,
       'https://script.google.com/macros/s/test-deploy/exec'

@@ -19,6 +19,7 @@ function doPost(e) {
     if (sheet.getLastRow() === 0) {
       sheet.appendRow([
         '제출시각',
+        '학과',
         '학번',
         '이름',
         '날짜',
@@ -28,9 +29,10 @@ function doPost(e) {
         '문제4 답안',
         '문제5 답안',
         '정답여부(1~5)',
-        '맞힌 개수'
+        '총점',
+        '본인 점수'
       ]);
-      sheet.getRange(1, 1, 1, 11).setFontWeight('bold');
+      sheet.getRange(1, 1, 1, 13).setFontWeight('bold');
     }
 
     var ans = data.answers || [];
@@ -43,9 +45,12 @@ function doPost(e) {
     }).join(' / ');
 
     var timestamp = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm:ss');
+    var totalScore = data.totalScore !== undefined ? data.totalScore : (data.totalQuestions || 5);
+    var myScore = data.myScore !== undefined ? data.myScore : (data.correctCount || 0);
 
     sheet.appendRow([
       timestamp,
+      String(data.department || ''),
       String(data.studentId || ''),
       String(data.studentName || ''),
       String(data.date || ''),
@@ -55,7 +60,8 @@ function doPost(e) {
       choiceText(3),
       choiceText(4),
       oxString,
-      String(data.correctCount || 0) + ' / ' + String(data.totalQuestions || 5)
+      Number(totalScore),
+      Number(myScore)
     ]);
 
     return ContentService
@@ -77,12 +83,15 @@ export interface SheetAnswerRecord {
 }
 
 export interface SheetSubmissionPayload {
+  department: string;
   studentId: string;
   studentName: string;
   date: string;
   answers: SheetAnswerRecord[];
   correctCount: number;
   totalQuestions: number;
+  totalScore: number;
+  myScore: number;
 }
 
 export interface SheetSubmitResult {
@@ -137,6 +146,7 @@ export function isValidWebhookUrl(url: string): boolean {
 export function buildSheetPayload(
   questions: FinalQuizItem[],
   answersMap: Record<string, number>,
+  department: string,
   studentId: string,
   studentName: string,
   date: string
@@ -155,12 +165,15 @@ export function buildSheetPayload(
   const correctCount = answers.filter((a) => a.isCorrect).length;
 
   return {
+    department: department.trim(),
     studentId: studentId.trim(),
     studentName: studentName.trim(),
     date: date.trim(),
     answers,
     correctCount,
     totalQuestions: questions.length,
+    totalScore: questions.length,
+    myScore: correctCount,
   };
 }
 
@@ -238,9 +251,8 @@ export async function submitToGoogleSheets(
     } catch (err) {
       return {
         status: 'error',
-        message: `네트워크 오류로 구글 스프레드시트에 전송하지 못했습니다. (${
-          err instanceof Error ? err.message : '연결 실패'
-        })`,
+        message: `네트워크 오류로 구글 스프레드시트에 전송하지 못했습니다. (${err instanceof Error ? err.message : '연결 실패'
+          })`,
       };
     }
   }

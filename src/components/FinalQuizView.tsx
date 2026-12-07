@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import {
   AlertCircle,
+  Building2,
   Calendar,
   Check,
   CheckCircle2,
@@ -43,6 +44,7 @@ function getTodayDateString(): string {
 export const FinalQuizView: React.FC<FinalQuizViewProps> = ({ onGoPlayground }) => {
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [showSubmitForm, setShowSubmitForm] = useState(false);
+  const [department, setDepartment] = useState('');
   const [studentId, setStudentId] = useState('');
   const [studentName, setStudentName] = useState('');
   const [submitDate, setSubmitDate] = useState(getTodayDateString);
@@ -50,6 +52,7 @@ export const FinalQuizView: React.FC<FinalQuizViewProps> = ({ onGoPlayground }) 
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const [submittedRecord, setSubmittedRecord] = useState<{
+    department: string;
     studentId: string;
     studentName: string;
     submitDate: string;
@@ -89,6 +92,10 @@ export const FinalQuizView: React.FC<FinalQuizViewProps> = ({ onGoPlayground }) 
       setFormError(`5문제를 모두 선택한 뒤 제출해 주세요. (현재 ${answeredCount}/${total}문제 선택됨)`);
       return;
     }
+    if (!department.trim()) {
+      setFormError('학과를 입력해 주세요.');
+      return;
+    }
     if (!studentId.trim()) {
       setFormError('학번을 입력해 주세요.');
       return;
@@ -108,6 +115,7 @@ export const FinalQuizView: React.FC<FinalQuizViewProps> = ({ onGoPlayground }) 
     const payload = buildSheetPayload(
       FINAL_QUIZ_QUESTIONS,
       answers,
+      department,
       studentId,
       studentName,
       submitDate
@@ -127,6 +135,7 @@ export const FinalQuizView: React.FC<FinalQuizViewProps> = ({ onGoPlayground }) 
     }));
 
     setSubmittedRecord({
+      department: department.trim(),
       studentId: studentId.trim(),
       studentName: studentName.trim(),
       submitDate,
@@ -138,6 +147,7 @@ export const FinalQuizView: React.FC<FinalQuizViewProps> = ({ onGoPlayground }) 
   const handleReset = () => {
     setAnswers({});
     setShowSubmitForm(false);
+    setDepartment('');
     setStudentId('');
     setStudentName('');
     setSubmitDate(getTodayDateString());
@@ -230,8 +240,8 @@ export const FinalQuizView: React.FC<FinalQuizViewProps> = ({ onGoPlayground }) 
             {submittedRecord
               ? '제출 완료됨'
               : answeredCount === total
-              ? '모두 선택 완료! 아래 제출 버튼을 눌러주세요'
-              : '모든 문항을 선택해 주세요'}
+                ? '모두 선택 완료! 아래 제출 버튼을 눌러주세요'
+                : '모든 문항을 선택해 주세요'}
           </span>
         </div>
         <div className="fq-progress-track">
@@ -295,7 +305,7 @@ export const FinalQuizView: React.FC<FinalQuizViewProps> = ({ onGoPlayground }) 
           <div className="fq-submit-trigger-card">
             <div className="fq-submit-trigger-text">
               <strong>모든 문제를 풀었나요?</strong>
-              <span>제출 버튼을 누르면 학번, 이름, 날짜를 입력하는 칸이 나타납니다.</span>
+              <span>제출 버튼을 누르면 학과, 학번, 이름, 날짜를 입력하는 칸이 나타납니다.</span>
             </div>
             <button
               type="button"
@@ -313,11 +323,24 @@ export const FinalQuizView: React.FC<FinalQuizViewProps> = ({ onGoPlayground }) 
             <div className="fq-info-form-head">
               <h3>제출자 정보 입력</h3>
               <p>
-                학번, 이름, 날짜를 입력한 뒤 제출하면 선택한 답안과 함께 구글 스프레드시트에 기록됩니다.
+                학과, 학번, 이름, 날짜를 입력한 뒤 제출하면 선택한 답안과 함께 구글 스프레드시트에 기록됩니다.
               </p>
             </div>
 
             <div className="fq-fields-grid">
+              <label className="fq-field">
+                <span className="fq-field-label">
+                  <Building2 size={14} /> 학과
+                </span>
+                <input
+                  type="text"
+                  value={department}
+                  onChange={(e) => setDepartment(e.target.value)}
+                  placeholder="예: 컴퓨터공학과"
+                  disabled={isSubmitting}
+                />
+              </label>
+
               <label className="fq-field">
                 <span className="fq-field-label">
                   <Hash size={14} /> 학번
@@ -400,9 +423,8 @@ export const FinalQuizView: React.FC<FinalQuizViewProps> = ({ onGoPlayground }) 
             </div>
 
             <div
-              className={`fq-sheet-status-banner ${
-                submittedRecord.sheetResult.status === 'not-configured' ? 'warn' : 'ok'
-              }`}
+              className={`fq-sheet-status-banner ${submittedRecord.sheetResult.status === 'not-configured' ? 'warn' : 'ok'
+                }`}
             >
               {submittedRecord.sheetResult.status === 'not-configured' ? (
                 <AlertCircle size={16} />
@@ -418,6 +440,10 @@ export const FinalQuizView: React.FC<FinalQuizViewProps> = ({ onGoPlayground }) 
             </div>
 
             <div className="fq-receipt-meta">
+              <div>
+                <span>학과</span>
+                <strong>{submittedRecord.department}</strong>
+              </div>
               <div>
                 <span>학번</span>
                 <strong>{submittedRecord.studentId}</strong>
